@@ -1,0 +1,417 @@
+/* ===========================
+   Global theme + variables  (unchanged)
+   =========================== */
+:root{
+  --bg1:#0f172a;          /* slate-900 */
+  --bg2:#111827;          /* slate-800 */
+  --bg3:#0b1223;          /* deep */
+  --text:#0b1223;
+  --text-inv:#ffffff;
+  --muted:#6b7280;        /* gray-500 */
+  --card:#ffffff;         /* base card */
+  --primary:#2563eb;      /* indigo-600 */
+  --primary-2:#1d4ed8;    /* indigo-700 */
+  --success:#16a34a;      /* green-600 */
+  --success-2:#15803d;    /* green-700 */
+  --info:#06b6d4;         /* cyan-500 */
+  --warning:#f59e0b;      /* amber-500 */
+  --danger:#ef4444;       /* red-500 */
+  --ring:#0ea5e9;         /* sky-500 */
+  --glass: rgba(255,255,255,.82);
+  --shadow: 0 10px 30px rgba(2,8,23,.12);
+  --shadow-2: 0 18px 45px rgba(2,8,23,.16);
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin:0;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at -10% -10%, #22d3ee1a 0%, transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, #60a5fa1a 0%, transparent 60%),
+    radial-gradient(800px 400px at 50% 120%, #34d3991a 0%, transparent 60%),
+    linear-gradient(180deg, #f7fafc 0%, #eef3fb 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===========================
+   Header — modern gradient + glass wallet chips
+   =========================== */
+.app-header{
+  /* Switch between gradient or glass by toggling the two lines below */
+  background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%); /* gradient */
+  /* background: rgba(15,23,42,.65); backdrop-filter: saturate(160%) blur(12px); */ /* glass */
+  color: var(--text-inv);
+  padding: 14px 24px;
+  position: sticky; top: 0; z-index: 20;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 24px rgba(37,99,235,.25);
+}
+.app-header h5{ margin:0; letter-spacing:.3px; font-weight:700; }
+
+/* Wallet / Balance chips */
+.header-wallet{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 12px; border-radius:999px;
+  background: rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.28);
+  color:#fff; font-weight:600; font-size:.85rem;
+  transition: background .25s ease, transform .15s ease, box-shadow .15s ease;
+  box-shadow: 0 6px 16px rgba(2,8,23,.08);
+}
+.chip:hover{ background: rgba(255,255,255,.28); transform: translateY(-1px); }
+.chip .chip-icon{ width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; opacity:.9; }
+.chip.is-balance{ background: rgba(255,255,255,.22); }
+.chip.is-connected{ background: rgba(16,185,129,.22); border-color:rgba(16,185,129,.35); }
+.chip.is-disconnected{ background: rgba(239,68,68,.20); border-color:rgba(239,68,68,.35); }
+
+/* Truncate long wallet addresses gracefully */
+.truncate{
+  max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* ===========================
+   Cards — glass + soft shadow (unchanged with small refinements)
+   =========================== */
+.card-neo{
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 16px;
+  background: var(--glass);
+  backdrop-filter: saturate(160%) blur(8px);
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card-neo:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: rgba(15,23,42,.12);
+}
+.card-neo .card-header{
+  color:#fff; font-weight:700; letter-spacing:.2px;
+  padding:.65rem .9rem; border-bottom:none;
+}
+.card-kyc   .card-header{ background: linear-gradient(135deg, var(--primary), #4f46e5); }
+.card-create .card-header{ background: linear-gradient(135deg, var(--success), #22c55e); }
+.card-list  .card-header{ background: linear-gradient(135deg, var(--info), #38bdf8); }
+
+/* Small stat number styling inside cards */
+.stat-number{ font-size:1.4rem; font-weight:800; letter-spacing:.2px; }
+
+/* ===========================
+   Inputs + focus rings (polish)
+   =========================== */
+.form-control, .form-select{
+  border-radius: 12px;
+  border:1px solid rgba(15,23,42,.12);
+  background:#fff;
+  transition: box-shadow .15s ease, border-color .15s ease, transform .06s ease;
+}
+.form-control:hover, .form-select:hover{ border-color: rgba(2,132,199,.35); }
+.form-control:focus, .form-select:focus{
+  border-color: var(--ring);
+  box-shadow: 0 0 0 4px rgba(14,165,233,.15);
+  transform: translateY(-1px);
+}
+.input-group-text{
+  border-radius: 12px 0 0 12px;
+  background:#f1f5f9; font-weight:700;
+  border:1px solid rgba(15,23,42,.12);
+}
+
+/* Toggle switch (Bootstrap form-check) */
+.form-switch .form-check-input{
+  width: 2.5rem; height: 1.25rem;
+  background-color:#e5e7eb; border-color:#cbd5e1;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.form-switch .form-check-input:checked{
+  background-color: #22c55e; border-color:#16a34a;
+}
+
+/* ===========================
+   Buttons (Bootstrap overrides)
+   =========================== */
+.btn{
+  border-radius: 12px; font-weight: 600; letter-spacing:.2px;
+  transition: transform .08s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn:active{ transform: translateY(1px); }
+.btn-primary{
+  background: var(--primary); border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(37,99,235,.25);
+}
+.btn-primary:hover{ background: var(--primary-2); border-color: var(--primary-2); }
+
+.btn-success{
+  background: var(--success); border-color: var(--success);
+  box-shadow: 0 8px 20px rgba(22,163,74,.22);
+}
+.btn-success:hover{ background: var(--success-2); border-color: var(--success-2); }
+
+.btn-warning{
+  background: var(--warning); border-color: var(--warning);
+  color:#111827; box-shadow: 0 8px 20px rgba(245,158,11,.25);
+}
+.btn-warning:hover{ filter: brightness(.95); }
+
+.btn-danger{
+  background: var(--danger); border-color: var(--danger);
+  box-shadow: 0 8px 20px rgba(239,68,68,.22);
+}
+.btn-danger:hover{ filter: brightness(.95); }
+
+.btn-outline-secondary{ border-color:#cbd5e1; }
+.btn-outline-secondary:hover{ background:#f8fafc; }
+
+/* Icon-only button */
+.btn-icon{ display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+
+/* ===========================
+   Badges (soft status chips)  (unchanged)
+   =========================== */
+.badge-soft{
+  padding:.45rem .7rem; border-radius:999px;
+  font-weight:700; font-size:.75rem; user-select:none;
+}
+.badge-soft.active   { background: rgba(34,197,94,.18); color:#166534; border:1px solid rgba(22,101,52,.18); }
+.badge-soft.complete { background: rgba(15,23,42,.10); color:#0f172a; border:1px solid rgba(15,23,42,.12); }
+.badge-soft.withdraw { background: rgba(2,132,199,.16); color:#075985; border:1px solid rgba(7,89,133,.18); }
+
+/* ===========================
+   Tabs / Nav Pills
+   =========================== */
+.nav-pills .nav-link{
+  border-radius: 999px; font-weight:700; letter-spacing:.2px;
+  color:#0f172a; background: rgba(15,23,42,.06); margin-right:.35rem;
+  transition: background .2s ease, color .2s ease, transform .06s ease;
+}
+.nav-pills .nav-link:hover{ transform: translateY(-1px); }
+.nav-pills .nav-link.active{
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  color:#fff; box-shadow: 0 8px 20px rgba(37,99,235,.25);
+}
+
+/* ===========================
+   Tables (compact, clean)
+   =========================== */
+.table{
+  --bs-table-bg: #fff;
+  --bs-table-striped-bg: #f8fafc;
+  --bs-table-striped-color: var(--text);
+  border-color: #e5e7eb;
+}
+.table thead th{
+  border-bottom: 2px solid #e5e7eb; color:#111827; font-weight:800; letter-spacing:.2px;
+}
+.table td, .table th{ vertical-align: middle; }
+.table-hover tbody tr:hover{ background:#f1f5f9; }
+
+/* ===========================
+   Progress — thin, animated (unchanged)
+   =========================== */
+.progress-thin{
+  height: 10px; background: #e6eef8; border-radius: 999px; overflow: hidden;
+}
+.progress-thin .progress-bar{
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  border-radius: 999px; animation: barPulse 2.2s ease-in-out infinite;
+}
+@keyframes barPulse{
+  0%{ filter: brightness(0.95); }
+  50%{ filter: brightness(1.15); }
+  100%{ filter: brightness(0.95); }
+}
+
+/* ===========================
+   Modals / Tooltips / Alerts
+   =========================== */
+.modal-content{
+  border-radius:18px; border:1px solid rgba(15,23,42,.06);
+  box-shadow: var(--shadow-2);
+}
+.modal-header{ border-bottom:1px solid #eef2ff; }
+.modal-footer{ border-top:1px solid #eef2ff; }
+
+.alert{
+  border-radius:14px; border:1px solid rgba(15,23,42,.06);
+  box-shadow: 0 8px 18px rgba(2,8,23,.06);
+}
+.alert-primary{ background:#eff6ff; color:#1e3a8a; }
+.alert-success{ background:#ecfdf5; color:#065f46; }
+.alert-warning{ background:#fffbeb; color:#b45309; }
+.alert-danger{  background:#fef2f2; color:#991b1b; }
+
+/* ===========================
+   Skeleton / Loading shimmer
+   =========================== */
+.skeleton{
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 37%, #e5e7eb 63%);
+  background-size: 400% 100%; animation: shimmer 1.4s ease infinite;
+  border-radius: 10px; min-height: 12px;
+}
+@keyframes shimmer{ 0%{background-position:100% 0} 100%{background-position:-100% 0} }
+
+/* ===========================
+   Links + subtle underline on hover
+   =========================== */
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===========================
+   Spacing polish
+   =========================== */
+.container{ max-width: 1180px; }
+.card + .card{ margin-top: 1rem; }
+
+/* ===========================
+   Toastify tweaks (optional)
+   =========================== */
+.Toastify__toast{ border-radius: 14px !important; box-shadow: var(--shadow) !important; }
+.Toastify__progress-bar{ height: 3px !important; }
+
+/* ===========================
+   Subtle scrollbar (desktop)
+   =========================== */
+@media (min-width: 992px){
+  ::-webkit-scrollbar{ width: 10px; height:10px; }
+  ::-webkit-scrollbar-thumb{
+    background: linear-gradient(180deg, #c7d2fe, #a5b4fc); border-radius: 10px;
+  }
+  ::-webkit-scrollbar-track{ background: #eef2ff; }
+}
+
+/* ===========================
+   Helper to align the ETH input
+   =========================== */
+.input-eth .input-group-text{ font-weight:700; }
+
+/* keep Bootstrap defaults intact where possible */
+
+/* ===========================
+   Dashboard sections: KYC / Create / Campaigns
+   =========================== */
+
+/* Grid layout for left/right columns */
+.dashboard-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+@media (max-width: 992px){
+  .dashboard-grid{ grid-template-columns: 1fr; }
+}
+
+/* Card polish */
+.card-neo{ position: relative; }
+.card-neo .card-header{
+  border-radius: 16px 16px 0 0;
+  padding: .75rem 1rem;
+}
+.card-neo .card-body{ padding: 1rem 1.1rem 1.1rem; }
+.card-neo .card-footer{
+  background: transparent;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding: .8rem 1.1rem;
+}
+
+/* Section titles inside card body */
+.section-title{
+  font-weight: 800;
+  font-size: .95rem;
+  letter-spacing: .2px;
+  color: #111827;
+  margin-bottom: .5rem;
+}
+
+/* Form spacing + label look */
+.form-group{ margin-bottom: .8rem; }
+label{
+  font-weight: 700;
+  color:#111827;
+  margin-bottom: .35rem;
+}
+.form-text{ color: var(--muted); font-size: .8rem; }
+
+/* Inputs: tighter + pleasant radius */
+.form-control, .form-select{ height: 44px; }
+textarea.form-control{ min-height: 110px; resize: vertical; }
+
+/* ETH amount input group */
+.input-eth .input-group-text{
+  font-weight: 800;
+  background:#eff6ff;
+  color:#1e3a8a;
+}
+.input-eth .form-control{
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+
+/* Primary action buttons row (e.g., Create) */
+.action-row{
+  display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+}
+.action-row .btn{ min-width: 94px; }
+
+/* KYC specific tweaks */
+.kyc-inline{
+  display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;
+}
+.kyc-actions{ display:flex; gap:.5rem; }
+.kyc-actions .btn{ min-width: 96px; }
+
+.status-pill{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.35rem .65rem; border-radius:999px;
+  font-size:.75rem; font-weight:800; letter-spacing:.2px;
+  border:1px solid transparent; user-select:none;
+}
+.status-pill.pending{ background:#fefce8; color:#7c2d12; border-color:#fde68a; }
+.status-pill.approved{ background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
+.status-pill.rejected{ background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+
+/* “View / Approve / Reject” row look */
+.btn-approve{
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color:#16a34a;
+}
+.btn-approve:hover{ filter: brightness(.95); }
+.btn-reject{
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-color:#dc2626;
+}
+.btn-reject:hover{ filter: brightness(.95); }
+
+/* Campaigns list & empty state */
+.campaigns-list{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:.75rem;
+}
+.campaign-card{
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:12px;
+  background:#fff;
+  padding:.8rem .9rem;
+  box-shadow: 0 8px 16px rgba(2,8,23,.06);
+}
+.campaign-title{ font-weight:800; margin:0 0 .2rem; }
+.campaign-meta{ color:var(--muted); font-size:.85rem; }
+
+.empty-state{
+  display:flex; align-items:center; gap:.7rem;
+  padding: .9rem 1rem;
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  border:1px dashed rgba(15,23,42,.18);
+  border-radius:12px;
+  color:#334155;
+}
+.empty-state .emoji{ font-size:1.1rem; }
+
+/* Tiny helper shadows to match your screenshot */
+.lift-sm{ box-shadow: 0 10px 22px rgba(2,8,23,.10); }
