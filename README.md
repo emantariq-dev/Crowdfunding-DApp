@@ -38,6 +38,29 @@ The system allows users to **create and fund campaigns transparently** on the bl
 
 ---
 
+
+---
+
+## 🔹 Application Screenshots
+
+### 1. KYC Submission
+![KYC Submission](screenshots/KYC-Submission.png)
+
+### 2. KYC Approval
+![KYC Approval](screenshots/KYC-Approval.png)
+
+### 3. Campaign Creation and Listing
+![Campaign Creation and Listing](screenshots/Campaign%20Creation%20and%20Listing.png)
+
+### 4. Contributions
+![Contributions](screenshots/Contributions.png)
+
+### 5. Withdraw Funds
+![Withdraw Funds](screenshots/Withdraw%20Funds.png)
+
+---
+
+
 ## 🔹 Working
 
 ### KYC System
